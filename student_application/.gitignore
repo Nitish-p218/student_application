@@ -1,0 +1,16 @@
+# Python/Django ignore
+*.pyc
+__pycache__/
+db.sqlite3
+*.log
+*.pot
+*.py[cod]
+*.swp
+*.DS_Store
+
+# Django static files
+/staticfiles/
+
+# Environment
+.env
+venv/
