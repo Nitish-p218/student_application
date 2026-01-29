@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Application List</title>
+    <style>
+        body {
+            background: #f2f2f2;
+            font-family: Arial;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 80%;
+            margin: auto;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 8px;
+            text-align: center;
+        }
+        a {
+            text-decoration: none;
+            color: #2980b9;
+        }
+        .add-btn {
+            background: #27ae60;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 align="center">Student Application List</h2>
+
+    <center>
+        <a href="/add/" class="add-btn">➕ Add Student</a>
+    </center>
+    <br>
+
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Roll No</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+
+        {% for a in data %}
+        <tr>
+            <td>{{ a.name }}</td>
+            <td>{{ a.email }}</td>
+            <td>{{ a.roll_no }}</td>
+            <td>{{ a.course }}</td>
+            <td>
+                <a href="/edit/{{ a.id }}/">Edit</a> |
+                <a href="/delete/{{ a.id }}/"
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <style>
+        body {
+            background: #f2f2f2;
+            font-family: Arial;
+        }
+        .box {
+            background: white;
+            width: 400px;
+            margin: auto;
+            margin-top: 60px;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        input {
+            width: 100%;
+            padding: 6px;
+        }
+        button {
+            background: #2980b9;
+            color: white;
+            padding: 8px;
+            border: none;
+            width: 100%;
+            border-radius: 4px;
+        }
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 align="center">Edit Student</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        Name:
+        <input type="text" name="name" value="{{ app.name }}" required><br><br>
+
+        Email:
+        <input type="email" name="email" value="{{ app.email }}" required><br><br>
+
+        Roll No:
+        <input type="text" name="roll_no" value="{{ app.roll_no }}" required><br><br>
+
+        Course:
+        <input type="text" name="course" value="{{ app.course }}" required><br><br>
+
+        Captcha:
+        <b>{{ captcha }}</b><br><br>
+
+        Enter Captcha:
+        <input type="text" name="captcha_input" required><br><br>
+
+        <button type="submit">Update</button>
+    </form>
+
+    <br>
+    <center><a href="/">⬅ Back</a></center>
+</div>
+
+</body>
+</html>
